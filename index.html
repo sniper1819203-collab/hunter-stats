@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Hunter · Статистика области</title>
+<style>
+:root{color-scheme:dark;--bg:#0b121e;--card:#111e2f;--line:#27354a;--ink:#eef5ff;--dim:#a5b6cd;--accent:#65e8c8;--blue:#85bdff}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.53 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1184px;margin:auto;padding:0 28px}header{border-bottom:1px solid var(--line);background:#0e1929}
+nav,.flex,.line,.brand,.tabs,.bar,button,.tag{display:flex;align-items:center}nav,.line,.bar{justify-content:space-between;gap:12px}
+nav{min-height:77px;flex-wrap:wrap;padding:10px 0}.brand{gap:10px;font-weight:800;letter-spacing:2.5px;font-size:19px}
+svg{display:block;flex-shrink:0}button,input,a{font:inherit;color:inherit}button,a{cursor:pointer}
+a{text-decoration:none}button{background:#152438;border:1px solid #334661;border-radius:9px;min-height:42px;padding:8px 15px;gap:8px;font-weight:600}
+button:hover,a:hover,summary:hover{color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.tabs{background:#09121f;border:1px solid var(--line);padding:4px;gap:4px;border-radius:11px}
+.tabs a{font-weight:600;font-size:14px;padding:7px 21px;border-radius:7px;color:var(--dim)}
+.tabs a[aria-current]{background:#1d3b40;color:var(--accent);box-shadow:inset 0 0 0 1px #305652}
+.hero{margin:30px 0 17px;position:relative;overflow:hidden;padding:32px;border-radius:20px;border:1px solid #294454;background:linear-gradient(112deg,#15283e,#10343e)}
+.hero>svg{position:absolute;height:155%;right:0;top:-28%;opacity:.85}
+.kicker,.hero h1,.hero p{position:relative;z-index:1}.kicker{display:flex;align-items:center;gap:9px;font-size:12px;letter-spacing:1.9px;font-weight:700;color:var(--accent)}
+.kicker:before{content:"";width:20px;height:2px;background:var(--accent)}
+h1{font-size:clamp(25px,3vw,36px);line-height:1.17;letter-spacing:-.7px;margin:12px 0 8px}p{margin:0;color:var(--dim)}
+.hero p{color:#c1d5e0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.metric{background:var(--card);border:1px solid var(--line);padding:18px 22px 15px;border-radius:14px}
+.metric b{display:block;font-size:30px;font-weight:650;line-height:1.4}.metric span{color:var(--dim);font-size:14px}
+.metric:first-child b{color:var(--accent)}.bar{margin:26px 0 16px;flex-wrap:wrap;justify-content:flex-start}
+.search{display:flex;align-items:center;gap:12px;background:#0d1928;border:1px solid #2d4056;border-radius:10px;padding:10px 15px;color:var(--dim);flex:1}
+input{width:100%;background:none;color:var(--ink);border:0;min-width:120px}input::placeholder{color:#90a4bf}
+h2{font-size:20px;margin:0 0 8px}.muted,footer{color:var(--dim);font-size:13px}
+.empty{text-align:center;background:var(--card);border:1px solid var(--line);padding:42px 18px;border-radius:15px;margin-top:18px}
+.empty svg{margin:0 auto 15px}.empty p{max-width:480px;margin:auto}details{border-radius:11px;overflow-wrap:anywhere}
+.ally{border:1px solid var(--line);margin:10px 0;background:var(--card)}
+summary{cursor:pointer;font-weight:600;list-style:none;padding:15px 20px;display:flex;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}summary:before{display:block;content:"";width:7px;height:7px;transform:rotate(-45deg);border-bottom:2px solid #849fbe;border-right:2px solid #849fbe;flex-shrink:0}
+[open]>summary:before{transform:rotate(45deg)}.ally>summary{font-size:17px}.tag{padding:2px 10px;border-radius:8px;font-size:13px;color:var(--accent);background:#143638}
+.player{border-top:1px solid var(--line);border-radius:0;margin:0 16px}.player>summary{padding:14px 6px;flex-wrap:wrap}
+.player strong{margin-right:auto}.meta{font-weight:400;color:#b1c6de;font-size:14px}.branch{background:#0d1828;margin:0 0 8px 18px}
+.branch summary{color:var(--blue);font-size:14px;padding:10px 16px}.event{padding:10px 20px;border-top:1px solid #1e2d40;color:#ceddf0;font-size:14px}
+footer{padding:22px 0 34px;border-top:1px solid var(--line);margin-top:24px}.note{margin:8px 0}
+#refresh:disabled{opacity:.55}[hidden]{display:none!important}
+@media(max-width:750px){.wrap{padding:0 14px}.tabs{order:3;flex:0 0 100%}.tabs a{flex:1;text-align:center}.hero{padding:22px 18px;margin-top:18px}.hero>svg{opacity:.34;right:-60px}.metrics{grid-template-columns:repeat(2,1fr);gap:9px}.metric{padding:13px 15px}.metric b{font-size:25px}.bar{gap:8px;margin:18px 0 12px}.bar button{font-size:13px;flex:1;justify-content:center}.search{flex:0 0 100%}summary{padding:13px 12px}.player{margin:0 10px}.player>summary{gap:6px 12px}.meta{flex:0 0 100%;padding-left:21px;font-size:13px}.event{padding:10px}.branch{margin-left:5px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Отчёты">
+<div class="brand"><svg width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="#65e8c8" stroke-width="2.1" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M20 0v9m0 22v9M0 20h9m22 0h9"/><path d="M27 13l-4 10-10 4 4-10Z" fill="#65e8c8"/></svg>HUNTER</div>
+<div class="tabs"><a href="#1">Профиль 1</a><a href="#2">Профиль 2</a></div>
+<button id="refresh"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" width="17" height="17" aria-hidden="true"><path d="M17 8a7 7 0 1 0-.5 6M17 2v6h-6"/></svg>Обновить</button>
+</nav></div></header>
+<main class="wrap">
+<section class="hero">
+<svg viewBox="0 0 440 260" aria-hidden="true" fill="none">
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0h24" stroke="#61ddc8" stroke-opacity=".22"/></pattern>
+<linearGradient id="sweep"><stop stop-color="#2fffb8" stop-opacity=".04"/><stop offset="1" stop-color="#34ebc1" stop-opacity=".4"/></linearGradient></defs>
+<path d="M20 0h420v260H20z" fill="url(#grid)"/>
+<g transform="translate(282,130)" stroke="#57c6b5" stroke-opacity=".39">
+<circle r="138"/><circle r="98"/><circle r="66"/><circle r="32"/><path d="M0-130V130M-160 0h318M-80-80 80 80M-80 80 80-80"/>
+<path d="M0 0L42-89A98 98 0 0 1 95 24Z" fill="url(#sweep)"/><path d="M0 0L95 24" stroke-opacity="1" stroke="#64ffd8" stroke-width="2"/>
+<circle r="5" fill="#8affdf"/><path d="M-50 26v14m-7-7h14M55-36v14m-7-7h14" stroke-opacity="1" stroke="#71ffd6" stroke-width="2"/></g></svg>
+<div class="kicker" id="scope">НАБЛЮДЕНИЕ ЗА ОБЛАСТЬЮ</div>
+<h1>Статистика области</h1><p id="subtitle" role="status">Получаем последний отчёт…</p>
+</section>
+<div class="metrics" id="metrics"></div>
+<div class="bar" id="bar" hidden><label class="search">
+<svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg>
+<input type="search" id="search" placeholder="Альянс, ник или координаты" aria-label="Поиск по альянсу, нику или координатам"></label>
+<button id="open">Раскрыть всех</button><button id="close">Свернуть всех</button></div>
+<div id="summary" class="muted note"></div><div id="report"></div>
+<section class="empty" id="empty" hidden><svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#65e8c8" stroke-width="2" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#16383e" stroke="none"/><rect x="17" y="13" width="22" height="30" rx="3"/><path d="M22 21h12m-12 6h12m-12 6h7"/></svg>
+<h2 id="message"></h2><p id="hint"></p></section>
+<footer>Время указано по Москве. Атака означает отправку отряда. Продолжительность визита считается до первого полного прохода без замка. Прочерк означает, что данных нет.</footer>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const view=byId('report'), query=byId('search');
+const slot=()=>location.hash==='#2'?2:1;
+const branches=[['visits','Посещения'],['moves','Позиции замка'],['outgoing','Кого атаковал'],['incoming','Кто атаковал игрока']];
+const el=(tag,cls='',txt='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=txt;return n};
+function block(cls,label){
+ const d=el('details',cls), s=el('summary');
+ s.append(el('strong','',label));d.append(s);return d;
+}
+function empty(head,hint){
+ byId('empty').hidden=!head;byId('message').textContent=head;byId('hint').textContent=hint;
+}
+function filter(){
+ const q=query.value.trim().toLocaleLowerCase('ru').replace(/\s/g,'');
+ let n=0;
+ for(const a of view.children){
+  let count=0;
+  const entire=a.querySelector('strong').textContent.toLowerCase().replace(/\s/g,'').includes(q);
+  for(const p of a.querySelectorAll('.player')){
+   p.hidden=!entire&&!p.textContent.toLowerCase().replace(/\s/g,'').includes(q);
+   if(!p.hidden){count++;if(q&&!entire)p.open=true;}
+  }
+  a.hidden=!count;a.querySelector('.tag').textContent=count;if(q&&count)a.open=true;n+=count;
+ }
+ empty(n?'':'Совпадений нет','Измените запрос или попробуйте другой профиль.');
+}
+function draw(d){
+ view.replaceChildren();byId('metrics').replaceChildren();byId('summary').textContent='';
+ byId('bar').hidden=true;empty('','');
+ const groups=Object.entries(d.groups||{}), players=groups.reduce((n,[k,v])=>n+v.length,0);
+ byId('scope').textContent=d.title||'НАБЛЮДЕНИЕ ЗА ОБЛАСТЬЮ';
+ byId('subtitle').textContent=d.updated?'Замер '+d.updated+' МСК  ·  Проходов '+d.rounds+(d.filter?'  ·  Фильтр по серверу #'+d.filter:''):'Профиль '+slot()+'  ·  Данных пока нет';
+ for(const [label,value] of [['Игроки',players],['Группы',groups.length],['Атаки',d.attacks],['На ресурсы',d.resource]]){
+  const card=el('div','metric');card.append(el('span','',label),el('b','',d.updated?value:'—'));byId('metrics').append(card);
+ }
+ if(!d.updated)return empty('Отчёт ещё не опубликован','Здесь появятся альянсы, игроки, перемещения замков и история атак после первой публикации из Hunter.');
+ byId('summary').textContent='Атак внутри сервера — '+d.local+'  ·  Целей по карте — '+d.estimated+'  ·  Неизвестных целей — '+d.unidentified;
+ if(!players)return empty('Игроков в отчёте нет','В выбранной области и с текущим фильтром пока нет наблюдений.');
+ byId('bar').hidden=false;
+ const fragment=document.createDocumentFragment();
+ for(const [group,rows] of groups){
+  const ally=block('ally',group);
+  ally.firstChild.append(el('span','tag',rows.length));
+  for(const r of rows){
+   const player=block('player',r.name+(r.srv?'  #'+r.srv:''));
+   player.firstChild.append(el('span','meta','В области  '+r.time),el('span','meta','БМ  '+r.first+' → '+r.last));
+   for(const [key,title] of branches){
+    const lines=r[key]||[], section=block('branch',title+' · '+lines.length);
+    for(const text of lines)section.append(el('div','event',text));
+    if(!lines.length)section.append(el('div','event','Записей нет'));
+    player.append(section);
+   }
+   ally.append(player);
+  }
+  fragment.append(ally);
+ }
+ view.append(fragment);filter();
+}
+let serial=0, shown=0, stamp='';
+async function load(force=false){
+ const version=++serial,id=slot(),switching=shown!==id;
+ for(const a of document.querySelectorAll('.tabs a')){
+  if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ }
+ if(switching){shown=id;stamp='';query.value='';draw({});byId('empty').hidden=true;byId('subtitle').textContent='Получаем последний отчёт…';}
+ byId('refresh').disabled=true;
+ try{
+  const result=await fetch('report-'+id+'.json'+(force?'?t='+Date.now():''),{cache:'no-store',credentials:'omit'});
+  if(!result.ok)throw Error();
+  const data=await result.json();
+  if(version!==serial)return;
+  if(switching||stamp!==(data.updated||'none')||force){
+   const opened=new Set([...view.querySelectorAll('details[open]')].map(n=>n.className+'|'+n.firstChild.textContent));
+   draw(data);stamp=data.updated||'none';
+   for(const n of view.querySelectorAll('details'))if(opened.has(n.className+'|'+n.firstChild.textContent))n.open=true;
+  }
+ }catch(e){
+  if(version!==serial)return;
+  stamp='';byId('subtitle').textContent='Не удалось обновить отчёт. Повторите попытку.';
+  if(!view.childElementCount)empty('Отчёт временно недоступен','Проверьте соединение и нажмите «Обновить».');
+ }finally{if(version===serial)byId('refresh').disabled=false;}
+}
+query.oninput=filter;
+byId('open').onclick=()=>view.querySelectorAll('details').forEach(n=>n.open=true);
+byId('close').onclick=()=>view.querySelectorAll('details').forEach(n=>n.open=false);
+byId('refresh').onclick=()=>load(true);
+window.addEventListener('hashchange',()=>load());
+setInterval(()=>{if(!document.hidden&&!byId('refresh').disabled)load()},300000);
+load();
+</script>
+</body></html>
